@@ -1,0 +1,33 @@
+{
+  "_comment": "Reference only. install.ps1 writes these into %USERPROFILE%\\.claude\\settings.json with absolute, resolved paths. The %USERPROFILE% paths below assume the scripts live at %USERPROFILE%\\.claude\\scripts\\.",
+  "UserPromptSubmit": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"%USERPROFILE%\\.claude\\scripts\\turn-start.ps1\""
+        }
+      ]
+    }
+  ],
+  "Notification": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"%USERPROFILE%\\.claude\\scripts\\notify.ps1\" notification"
+        }
+      ]
+    }
+  ],
+  "Stop": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "powershell -NoProfile -ExecutionPolicy Bypass -File \"%USERPROFILE%\\.claude\\scripts\\notify.ps1\" stop"
+        }
+      ]
+    }
+  ]
+}

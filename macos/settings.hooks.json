@@ -1,0 +1,32 @@
+{
+  "UserPromptSubmit": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "python3 -c \"import json,sys,time; d=json.load(sys.stdin); open(f'/tmp/claude-turn-start-{d.get(\\\"session_id\\\",\\\"x\\\")}','w').write(str(int(time.time())))\" 2>/dev/null"
+        }
+      ]
+    }
+  ],
+  "Notification": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "$HOME/.claude/scripts/notify.sh notification"
+        }
+      ]
+    }
+  ],
+  "Stop": [
+    {
+      "hooks": [
+        {
+          "type": "command",
+          "command": "$HOME/.claude/scripts/notify.sh stop"
+        }
+      ]
+    }
+  ]
+}
